@@ -14,7 +14,7 @@
 
 # ----------------------------------------------------------- #
 
-# 0. Install dependencies. Use npm instead of pnpm to allow `eslint-plugin-local`
+# 1. Install dependencies. Use npm instead of pnpm to allow `eslint-plugin-local`
 # to `require('../../.eslintplugin')`. `--ignore-scripts` bypasses the pnpm block at
 # `preinstall`.
 
@@ -24,26 +24,11 @@ npm install --ignore-scripts
 npm install eslint-plugin-local@1.0.0
 pnpm build
 
-
-# 1. `index.js` is the entrypoint to this plugin - it is copied during build to
-# `/dist/index.js` and references the rules dir at `/dist/lib/rules`. This reference
-# is relative to the entrypoint's location after copy. 
-
-# `eslint-plugin-local` requires the entrypoint to be named `.eslintplugin.js` and located
-# at root, so we copy `index.js` into `.eslintplugin.js`, with the rules dir path adjusted 
-# relative to the root of the project. 
-
-echo 'Step 1: Creating `.eslintplugin.js`...'
-
-node scripts/make-dot-eslintplugin-js.mjs
-
-
 # 2. Fetch the entire codebase from the n8n repo at GitHub.
 
 echo 'Step 2: Fetching codebase...'
 
 node scripts/fetch-codebase.mjs
-
 
 # 3. Run this commit of `eslint-plugin-n8n-nodes-base` on the codebase, using the ESLint
 # config `eslintrc.lc.js` (lc -> lint codebase), which references `.eslintplugin.js`
@@ -53,17 +38,17 @@ node scripts/fetch-codebase.mjs
 echo 'Step 3: Linting codebase...'
 
 ./node_modules/eslint/bin/eslint.js \
-    --no-eslintrc \
-    --config .eslintrc.lc.js \
-    --ext .ts \
-    scripts/downloads
+  --no-eslintrc \
+  --config .eslintrc.lc.js \
+  --ext .ts \
+  scripts/downloads
 
 # ----- #
 
-if [[ $? == 2 ]] ; then
-    echo '❌ Error: Linter crashed while running through codebase'
-    echo 'Review and fix the failing lint rule(s) before releasing'
-    exit 1
+if [[ $? == 2 ]]; then
+  echo '❌ Error: Linter crashed while running through codebase'
+  echo 'Review and fix the failing lint rule(s) before releasing'
+  exit 1
 fi
 
 echo '✅ Success: Linter successfully ran through codebase'

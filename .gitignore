@@ -4,6 +4,7 @@ node_modules
 .DS_Store
 .todo
 scripts/downloads/*
+scripts/downloads_bkp/*
 .eslintplugin.js
 scratchpad/codebase/*
 package-lock.json

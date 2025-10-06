@@ -10,5 +10,5 @@
 		"skipLibCheck": true,
 		"moduleResolution": "node16"
 	},
-	"exclude": ["scripts/downloads", "scratchpad"]
+	"exclude": ["scripts/downloads", "scripts/downloads_bkp", "scratchpad"]
 }

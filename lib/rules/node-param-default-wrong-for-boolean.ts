@@ -27,7 +27,7 @@ export default utils.createRule({
 
 				const _default = getters.nodeParam.getDefault(node);
 
-				if (!_default) return;
+				if (!_default || _default.isUnparseable) return;
 
 				if (typeof _default.value !== "boolean") {
 					context.report({

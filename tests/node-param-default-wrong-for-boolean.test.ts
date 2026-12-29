@@ -14,6 +14,25 @@ ruleTester().run(getRuleName(module), rule, {
 				default: false,
 			};`,
 		},
+		{
+			code: outdent`
+			const dryRun = true;
+			const test = {
+				displayName: 'Dry Run',
+				name: 'dryRun',
+				type: 'boolean',
+				default: dryRun,
+			};`,
+		},
+		{
+			code: outdent`
+			const test = {
+				displayName: 'Test',
+				name: 'test',
+				type: 'boolean',
+				default: getDefault(),
+			};`,
+		},
 	],
 	invalid: [
 		{
